@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ photoBOOTH lucu 💖</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* IMPORT FONT LUCU */
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe3e3 0%, #e3f2fd 50%, #fff3e0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /*背景Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, #ffb6c1 2px, transparent 2px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            padding: 30px 20px 10px;
+        }
+
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            color: #ff6b9d;
+            text-shadow: 3px 3px 0 #fff, 4px 4px 0 #ffcce0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* CONTAINER UTAMA */
+        .main-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* KARTU KUNCI (GATE) */
+        .lock-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.2);
+            border: 4px solid #ffb6c1;
+            text-align: center;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lock-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff6b9d, #ffaec9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 107, 157, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(255, 107, 157, 0); }
+        }
+
+        .lock-card h2 {
+            font-family: 'Fredoka One', cursive;
+            color: #ff6b9d;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .lock-card p {
+            color: #888;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .harga {
+            background: #fff0f5;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px dashed #ffb6c1;
+        }
+
+        .harga .harga-lg {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff4757;
+        }
+
+        .harga .harga-lbl {
+            color: #ff6b9d;
+            font-weight: 600;
+        }
+
+        /* TOMBOL BAYAR */
+        .btn-bayar {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b9d, #ff8fa3);
+            color: white;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+            text-decoration: none;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .btn-bayar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 107, 157, 0.5);
+        }
+
+        .btn-bayar:active {
+            transform: translateY(0);
+        }
+
+        /* METODE PEMBAYARAN */
+        .payment-methods {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .method-badge {
+            background: #f0f0f0;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* QR CODE AREA */
+        .qris-area {
+            margin-top: 25px;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 20px;
+            display: none;
+        }
+
+        .qris-area img {
+            max-width: 200px;
+            border-radius: 15px;
+        }
+
+        .qris-area.active {
+            display: block;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .bank-info {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .bank-info strong {
+            color: #333;
+        }
+
+        .copy-text {
+            background: #fff0f5;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: #ff4757;
+            display: block;
+            margin-top: 8px;
+            cursor: pointer;
+            border: 2px dashed #ffb6c1;
+        }
+
+        .copy-text:active {
+            background: #ffb6c1;
+            color: white;
+        }
+
+        /* TOMBOL KONFIRMASI */
+        .btn-konfirmasi {
+            background: #4ade80;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            max-width: 250px;
+        }
+
+        .btn-konfirmasi:hover {
+            background: #22c55e;
+        }
+
+        /* FOTO BOOTH APP (SETELAH BAYAR) */
+        .booth-app {
+            display: none;
+            background: white;
+            border-radius: 30px;
+            padding: 30px 20px;
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.2);
+            border: 4px solid #ffb6c1;
+        }
+
+        .booth-app.active {
+            display: block;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        /* KAMERA AREA */
+        .camera-frame {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: #000;
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+
+        /* FRAME TEMPLATE */
+        .frame-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        /* Varian Warna Frame (diatur via JS) */
+        .frame-pink { background: rgba(255, 182, 193, 0.15); border: 15px solid #ffb6c1; }
+        .frame-blue { background: rgba(173, 216, 230, 0.15); border: 15px solid #add8e6; }
+        .frame-yellow { background: rgba(255, 239, 184, 0.15); border: 15px solid #ffeaa7; }
+        .frame-purple { background: rgba(230, 190, 255, 0.15); border: 15px solid #d6a2e8; }
+
+        .frame-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: #ff6b9d;
+            text-align: center;
+            text-shadow: 2px 2px 0 #fff;
+        }
+
+        .frame-bottom {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .frame-date, .frame-watermark {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: 700;
+            color: #ff6b9d;
+            font-size: 0.75rem;
+            border: 1px solid #ffb6c1;
+        }
+
+        /* PILIH TEMPLATE */
+        .template-selector {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+            margin-bottom: 15px;
+            justify-content: center;
+        }
+
+        .template-item {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            border: 3px solid transparent;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .template-pink { background-color: #ffb6c1; }
+        .template-blue { background-color: #add8e6; }
+        .template-yellow { background-color: #ffeaa7; }
+        .template-purple { background-color: #d6a2e8; }
+
+        .template-item.active {
+            border-color: #ff6b9d;
+            transform: scale(1.15);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* TOMBOL ACTION */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-action {
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-capture {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fa3);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-capture:hover {
+            transform: translateY(-3px);
+        }
+
+        /* GALERI HASIL */
+        .gallery-container {
+            margin-top: 25px;
+            border-top: 2px dashed #ffb6c1;
+            padding-top: 20px;
+        }
+
+        .gallery-container h3 {
+            font-family: 'Fredoka One', cursive;
+            color: #ff6b9d;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            background: #f0f0f0;
+            border: 3px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .btn-download-item {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff6b9d;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        canvas {
+            display: none;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .watermark-footer {
+            font-family: 'Fredoka One', cursive;
+            color: #ffb6c1;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        /* LOADING */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f0f0f0;
+            border-top: 4px solid #ff6b9d;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+            margin-bottom: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Modal Konfirmasi */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .modal h3 {
+            color: #ff6b9d;
+            margin-bottom: 15px;
+        }
+
+        .modal input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ffb6c1;
+            border-radius: 15px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .modal .btn-submit {
+            background: #4ade80;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .modal .btn-close {
+            background: #f0f0f0;
+            color: #666;
+            margin-top: 10px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">📸 photoBOOTH</div>
+    </header>
+
+    <main class="main-container">
+        
+        <div class="lock-card" id="lock-page">
+            <div class="lock-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            
+            <h2>🔒 Akses Premium</h2>
+            <p>Gunakan template photo booth lucu ini untuk acara kamu! Bayar sekali, gunakan selamanya 💖</p>
+            
+            <div class="harga">
+                <div class="harga-lbl">HARGA SPESIAL</div>
+                <div class="harga-lg">Rp 10.000</div>
+                <small style="color: #888;">(Harga promo bulan ini ✨)</small>
+            </div>
+
+            <button class="btn-bayar" id="btn-bayar">Bayar Sekarang</button>
+            
+            <div class="payment-methods">
+                <div class="method-badge"><i class="fas fa-qrcode"></i> QRIS</div>
+                <div class="method-badge"><i class="fas fa-university"></i> Transfer Bank</div>
+            </div>
+
+            <div class="qris-area" id="qris-area">
+                <p style="font-weight: bold; margin-bottom: 10px; color: #ff6b9d;">Scan QRIS di bawah ini:</p>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PhotoBoothLucuPremium" alt="QRIS Dummy">
+                
+                <div class="bank-info">
+                    <p>Atau Transfer Manual Ke:</p>
+                    <strong>Bank BCA - 1234567890</strong>
+                    <p>a.n. PT Booth Lucu Gemas</p>
+                    <span class="copy-text" id="copy-rek" title="Klik untuk salin">1234567890 <i class="far fa-copy"></i></span>
+                </div>
+
+                <button class="btn-konfirmasi" id="btn-buka-konfirmasi">Saya Sudah Bayar</button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading-screen">
+            <div class="spinner"></div>
+            <p style="color: #ff6b9d; font-weight: bold;">Memproses Pembayaran Kamu... 💖</p>
+        </div>
+
+        <div class="booth-app" id="booth-app">
+            <div class="camera-frame">
+                <video id="video" autoplay playsinline></video>
+                
+                <div class="frame-overlay frame-pink" id="frame-overlay">
+                    <div class="frame-title">✨ FUN PHOTO ✨</div>
+                    <div class="frame-bottom">
+                        <div class="frame-date" id="frame-date">00/00/2026</div>
+                        <div class="frame-watermark">★ photobooth ★</div>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align: center; font-weight: bold; color: #ff6b9d; margin-bottom: 5px;">Pilih Warna Frame: </p>
+            <div class="template-selector">
+                <div class="template-item template-pink active" data-frame="frame-pink">🌸</div>
+                <div class="template-item template-blue" data-frame="frame-blue">💎</div>
+                <div class="template-item template-yellow" data-frame="frame-yellow">🌟</div>
+                <div class="template-item template-purple" data-frame="frame-purple">🦄</div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-action btn-capture" id="btn-capture">
+                    <i class="fas fa-camera"></i> Ambil Foto!
+                </button>
+            </div>
+
+            <div class="gallery-container">
+                <h3>💖 Galeri Fotomu 💖</h3>
+                <div class="gallery" id="gallery">
+                    </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="modal" id="modal-konfirmasi">
+        <div class="modal-content">
+            <h3>Konfirmasi Pembayaran</h3>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">Masukkan nama pengirim atau ID transaksi untuk verifikasi cepat:</p>
+            <input type="text" id="input-nama" placeholder="Nama Kamu / Nomor Rekening" required>
+            <button class="btn-submit" id="btn-submit-pembayaran">Verifikasi & Masuk App</button>
+            <button class="btn-close" id="btn-close-modal">Batal</button>
+        </div>
+    </div>
+
+    <canvas id="canvas" width="600" height="800"></canvas>
+
+    <footer>
+        <p>© 2026 Premium Photo Booth App.</p>
+        <div class="watermark-footer">Made with 💖 for Fun</div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const btnBayar = document.getElementById('btn-bayar');
+        const qrisArea = document.getElementById('qris-area');
+        const copyRek = document.getElementById('copy-rek');
+        const btnBukaKonfirmasi = document.getElementById('btn-buka-konfirmasi');
+        const modalKonfirmasi = document.getElementById('modal-konfirmasi');
+        const btnCloseModal = document.getElementById('btn-close-modal');
+        const btnSubmitPembayaran = document.getElementById('btn-submit-pembayaran');
+        const inputNama = document.getElementById('input-nama');
+        
+        const lockPage = document.getElementById('lock-page');
+        const loadingScreen = document.getElementById('loading-screen');
+        const boothApp = document.getElementById('booth-app');
+        
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const frameOverlay = document.getElementById('frame-overlay');
+        const frameDate = document.getElementById('frame-date');
+        const templateItems = document.querySelectorAll('.template-item');
+        const btnCapture = document.getElementById('btn-capture');
+        const gallery = document.getElementById('gallery');
+
+        // Set Real-Time Date di Frame
+        const hariIni = new Date();
+        const opsi = { year: 'numeric', month: '2-digit', day: '2-digit' };
+        frameDate.textContent = hariIni.toLocaleDateString('id-ID', opsi);
+
+        // 1. Alur Pembayaran Mock up
+        btnBayar.addEventListener('click', () => {
+            qrisArea.classList.toggle('active');
+            btnBayar.style.display = 'none';
+        });
+
+        copyRek.addEventListener('click', () => {
+            navigator.clipboard.writeText('1234567890');
+            alert('Nomor rekening BCA berhasil disalin! 💕');
+        });
+
+        btnBukaKonfirmasi.addEventListener('click', () => {
+            modalKonfirmasi.classList.add('active');
+        });
+
+        btnCloseModal.addEventListener('click', () => {
+            modalKonfirmasi.classList.remove('active');
+        });
+
+        btnSubmitPembayaran.addEventListener('click', () => {
+            if (inputNama.value.trim() === "") {
+                alert("Harap isi nama/ID terlebih dahulu yaa! 🥰");
+                return;
+            }
+            
+            modalKonfirmasi.classList.remove('active');
+            lockPage.style.display = 'none';
+            loadingScreen.classList.add('active');
+
+            // Simulasi loading server memproses 2 detik
+            setTimeout(() => {
+                loadingScreen.classList.remove('active');
+                boothApp.classList.add('active');
+                startCamera(); // Nyalakan kamera setelah sukses
+            }, 2000);
+        });
+
+        // 2. Fungsi Kamera WebRTC
+        async function startCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { width: 600, height: 800, facingMode: 'user' }, 
+                    audio: false 
+                });
+                video.srcObject = stream;
+            } catch (err) {
+                alert("Aduh, tidak bisa mengakses kamera kamu. Pastikan berikan izin akses kamera ya! 🥺");
+                console.error(err);
+            }
+        }
+
+        // 3. Mengganti Varian Warna Frame Template
+        templateItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Hapus kelas active dari tombol template lama
+                document.querySelector('.template-item.active').classList.remove('active');
+                item.classList.add('active');
+
+                // Ganti class overlay frame sesuai data-frame
+                const warnaFrame = item.getAttribute('data-frame');
+                frameOverlay.className = `frame-overlay ${warnaFrame}`;
+            });
+        });
+
+        // 4. Proses Capture Gambar (Menggabungkan Video Mirror + Frame CSS ke Canvas)
+        btnCapture.addEventListener('click', () => {
+            const ctx = canvas.getContext('2d');
+            
+            // Efek Flash kilatan putih saat difoto
+            video.style.opacity = '0.3';
+            setTimeout(() => video.style.opacity = '1', 150);
+
+            // Balik Canvas secara horizontal agar hasilnya natural seperti cermin (Mirrored)
+            ctx.save();
+            ctx.translate(canvas.width, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            ctx.restore();
+
+            // Ambil info warna bingkai saat ini untuk digambar di atas foto
+            const templateAktif = document.querySelector('.template-item.active').getAttribute('data-frame');
+            let warnaBorder = "#ffb6c1"; // Default pink
+            if (templateAktif === "frame-blue") warnaBorder = "#add8e6";
+            if (templateAktif === "frame-yellow") warnaBorder = "#ffeaa7";
+            if (templateAktif === "frame-purple") warnaBorder = "#d6a2e8";
+
+            // Gambar Border / Bingkai Frame di Canvas
+            const tebalBorder = 30;
+            ctx.lineWidth = tebalBorder;
+            ctx.strokeStyle = warnaBorder;
+            ctx.strokeRect(tebalBorder/2, tebalBorder/2, canvas.width - tebalBorder, canvas.height - tebalBorder);
+
+            // Tambahkan Teks Atas (Title) di Canvas
+            ctx.fillStyle = "#ff6b9d";
+            ctx.font = "bold 32px 'Quicksand', sans-serif";
+            ctx.textAlign = "center";
+            ctx.shadowColor = "white";
+            ctx.shadowBlur = 4;
+            ctx.fillText("✨ FUN PHOTO ✨", canvas.width / 2, 70);
+
+            // Tambahkan Latar Belakang Teks Bawah agar terbaca
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+            
+            // Box Tanggal (Kiri Bawah)
+            ctx.fillRect(40, canvas.height - 85, 160, 40);
+            // Box Watermark (Kanan Bawah)
+            ctx.fillRect(canvas.width - 240, canvas.height - 85, 200, 40);
+
+            // Gambar Tulisan Teks Bawah
+            ctx.fillStyle = "#ff6b9d";
+            ctx.font = "bold 20px 'Quicksand', sans-serif";
+            
+            // Tanggal
+            ctx.textAlign = "left";
+            ctx.fillText(frameDate.textContent, 55, canvas.height - 58);
+            
+            // Watermark
+            ctx.textAlign = "right";
+            ctx.fillText("★ photobooth ★", canvas.width - 55, canvas.height - 58);
+
+            // Convert Canvas Jadi Gambar Data URL (PNG)
+            const dataURL = canvas.toDataURL('image/png');
+
+            // Masukkan Ke Dalam Galeri Tampilan
+            const galleryItem = document.createElement('div');
+            galleryItem.className = 'gallery-item';
+            galleryItem.innerHTML = `
+                <img src="${dataURL}" alt="Hasil Foto">
+                <button class="btn-download-item" title="Download Gambar"><i class="fas fa-download"></i></button>
+            `;
+
+            // Logika tombol download per file foto
+            galleryItem.querySelector('.btn-download-item').addEventListener('click', () => {
+                const link = document.createElement('a');
+                link.download = `photobooth-${Date.now()}.png`;
+                link.href = dataURL;
+                link.click();
+            });
+
+            // Tampilkan foto terbaru di urutan teratas galeri
+            gallery.insertBefore(galleryItem, gallery.firstChild);
+        });
+    </script>
+</body>
+</html>
